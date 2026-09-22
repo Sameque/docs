@@ -6,17 +6,17 @@ Garantir padronização, rastreabilidade, qualidade e segurança no ciclo de des
 
 ---
 
-# Fluxo de Trabalho
+## Fluxo de Trabalho
 
-## 1. Antes de iniciar qualquer desenvolvimento
+### 1. Antes de iniciar qualquer desenvolvimento
 
-### Estrutura de branches (trunk-based)
+#### Estrutura de branches (trunk-based)
 
 - `develop` é a branch padrão (default) do repositório e o trunk principal: base das branches de desenvolvimento, referência de comparação e alvo dos Pull Requests.
 - `main` é a branch de produção: reflete o estado em produção e recebe merges de hotfix e releases.
 - Estratégia trunk-based: branches de vida curta criadas a partir do trunk (`develop`) e integradas de volta rapidamente por Pull Requests pequenos e frequentes.
 
-### Atualizar a branch develop
+#### Atualizar a branch develop
 
 Sempre sincronize sua cópia local com a branch `develop` (trunk principal).
 
@@ -27,7 +27,7 @@ git checkout develop
 git pull origin develop
 ```
 
-### Criar uma branch de desenvolvimento
+#### Criar uma branch de desenvolvimento
 
 Crie uma nova branch a partir da branch `develop`.
 
@@ -48,7 +48,7 @@ Exemplo:
 git checkout -b feature/cadastro-clientes
 ```
 
-### Publicar a branch
+#### Publicar a branch
 
 Publique imediatamente a branch remota para garantir backup e rastreabilidade.
 
@@ -58,11 +58,11 @@ git push -u origin feature/cadastro-clientes
 
 ---
 
-# Desenvolvimento
+## Desenvolvimento
 
-## 2. Boas práticas de implementação
+### 2. Boas práticas de implementação
 
-### Sempre
+#### Sempre
 
 - Desenvolver uma única responsabilidade por branch.
 - Criar código simples e de fácil manutenção.
@@ -73,7 +73,7 @@ git push -u origin feature/cadastro-clientes
 - Manter métodos pequenos e objetivos.
 - Escrever código legível antes de otimizar.
 
-### Nunca
+#### Nunca
 
 - Alterar código sem entender seu impacto.
 - Deixar código morto comentado em vez de removê-lo.
@@ -83,14 +83,14 @@ git push -u origin feature/cadastro-clientes
 
 ---
 
-# Gestão de Commits
+## Gestão de Commits
 
-## 3. Commits
+### 3. Commits
 
 Os commits devem ser pequenos, atômicos e descritivos, seguindo o padrão Conventional Commits.
 Não incluir e-mail na mensagem, nem marcações de LLM, Agente ou Ferramenta de IA (ver AGENTS.md, seção "Marcações de Ferramentas de IA", para exemplos e escopo completo).
 
-### Padrão recomendado
+#### Padrão recomendado
 
 ```text
 feat: adiciona cadastro de clientes
@@ -106,7 +106,7 @@ docs: atualiza documentação de instalação
 chore: atualiza dependências do projeto
 ```
 
-### Evitar
+#### Evitar
 
 ```text
 ajustes
@@ -118,9 +118,9 @@ commit final
 
 ---
 
-# Testes
+## Testes
 
-## 4. Antes de finalizar o desenvolvimento
+### 4. Antes de finalizar o desenvolvimento
 
 Executar:
 
@@ -139,13 +139,13 @@ Checklist:
 
 ---
 
-# Revisão de Código
+## Revisão de Código
 
-## 5. Antes de abrir Pull Request
+### 5. Antes de abrir Pull Request
 
 Realize uma auto revisão:
 
-### Verificar
+#### Verificar
 
 - Código duplicado
 - Possíveis bugs
@@ -155,7 +155,7 @@ Realize uma auto revisão:
 - Remoção de código não utilizado
 - Impactos de performance
 
-### Perguntas obrigatórias
+#### Perguntas obrigatórias
 
 - O código resolve o problema solicitado?
 - Existe uma solução mais simples?
@@ -164,19 +164,19 @@ Realize uma auto revisão:
 
 ---
 
-# Pull Requests
+## Pull Requests
 
-## 6. Criação do Pull Request
+### 6. Criação do Pull Request
 
 O Pull Request deve conter (título, descrição e comentários sem marcações de LLM, Agente ou Ferramenta de IA — ver AGENTS.md, seção "Marcações de Ferramentas de IA"):
 
-### Título
+#### Título
 
 ```text
 feat: cadastro de clientes
 ```
 
-### Descrição
+#### Descrição
 
 ```text
 ## Objetivo
@@ -207,9 +207,9 @@ Anexar prints ou vídeos.
 
 ---
 
-# Revisão por Pares
+## Revisão por Pares
 
-## 7. Code Review
+### 7. Code Review
 
 Toda alteração deve ser revisada por pelo menos outro desenvolvedor.
 
@@ -224,9 +224,9 @@ O revisor deve avaliar:
 
 ---
 
-# Segurança
+## Segurança
 
-## 8. Regras obrigatórias
+### 8. Regras obrigatórias
 
 Nunca:
 
@@ -244,9 +244,9 @@ Sempre:
 
 ---
 
-# Banco de Dados
+## Banco de Dados
 
-## 9. Alterações de banco
+### 9. Alterações de banco
 
 Toda alteração estrutural deve possuir:
 
@@ -262,9 +262,9 @@ Antes de realizar deploy:
 
 ---
 
-# Observabilidade
+## Observabilidade
 
-## 10. Logs e Monitoramento
+### 10. Logs e Monitoramento
 
 Toda nova funcionalidade deve considerar:
 
@@ -280,7 +280,7 @@ Evitar:
 
 ---
 
-# Critérios para Merge
+## Critérios para Merge
 
 O merge somente poderá ser realizado quando:
 
@@ -295,7 +295,7 @@ O merge somente poderá ser realizado quando:
 
 ---
 
-# Critérios para Deploy
+## Critérios para Deploy
 
 Antes do deploy:
 
@@ -307,6 +307,6 @@ Antes do deploy:
 
 ---
 
-# Regra Principal
+## Regra Principal
 
 Qualidade, simplicidade, segurança e rastreabilidade devem sempre ter prioridade sobre velocidade de entrega.

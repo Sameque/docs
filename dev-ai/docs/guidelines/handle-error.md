@@ -16,7 +16,7 @@ A documentação deve ocorrer independentemente de o erro ter sido:
 
 ---
 
-# Local de Armazenamento
+## Local de Armazenamento
 
 Todos os registros devem ser armazenados no diretório:
 
@@ -26,7 +26,7 @@ docs/erros/
 
 ---
 
-# Nomenclatura dos Arquivos
+## Nomenclatura dos Arquivos
 
 Os arquivos devem seguir o padrão:
 
@@ -50,7 +50,7 @@ Exemplos:
 
 ---
 
-# Numeração
+## Numeração
 
 Antes de criar um novo registro:
 
@@ -78,11 +78,11 @@ Próximo arquivo:
 
 ---
 
-# Estrutura Obrigatória do Documento
+## Estrutura Obrigatória do Documento
 
 Todo documento de erro deve conter os metadados iniciais (Data e Status) e exatamente as seguintes três seções:
 
-## 1. Problema
+### 1. Problema
 
 Descrever de forma objetiva o impacto do problema.
 
@@ -97,7 +97,7 @@ Exemplos:
 
 ---
 
-## 2. Onde estava o problema
+### 2. Onde estava o problema
 
 Descrever precisamente onde o problema foi identificado.
 
@@ -130,7 +130,7 @@ Linha aproximada:
 
 ---
 
-## 3. Resolução
+### 3. Resolução
 
 Preencher apenas quando o Status (ver template) for `Resolvido`. Um registro com Status `Em aberto` deve conter somente as seções 1 e 2, sendo atualizado depois — conforme a Regra 4 — quando a correção for de fato aplicada.
 
@@ -145,7 +145,7 @@ A descrição deve permitir que outro desenvolvedor compreenda:
 
 ---
 
-# Template Obrigatório
+## Template Obrigatório
 
 Utilizar o seguinte modelo para todos os registros:
 
@@ -199,7 +199,7 @@ Como foi validado que o problema foi resolvido.
 
 ---
 
-# Exemplo
+## Exemplo
 
 Arquivo:
 
@@ -260,7 +260,7 @@ Foi adicionada validação obrigatória do CPF antes da persistência dos dados.
 
 ---
 
-# Regras Adicionais para o Agente
+## Regras Adicionais para o Agente
 
 1. Todo erro resolvido deve gerar documentação.
 2. A documentação deve ser criada ou atualizada no mesmo commit em que o erro é identificado ou corrigido, conforme o caso.
@@ -275,21 +275,21 @@ Foi adicionada validação obrigatória do CPF antes da persistência dos dados.
 
 ---
 
-# Lições Aprendidas
+## Lições Aprendidas
 
 Além do registro individual de cada erro, mantenha um arquivo único e consolidado com orientações objetivas de "o que fazer" e "o que evitar", extraídas dos erros já resolvidos.
 
-## Objetivo
+### Objetivo
 
 Permitir consultar rapidamente, antes de escrever código, um resumo do que já causou problemas no projeto — sem precisar ler todo o histórico em `docs/erros/`.
 
-## Local de Armazenamento
+### Local de Armazenamento
 
 ```text
 docs/guidelines/lessons-learned.md
 ```
 
-## Quando Atualizar
+### Quando Atualizar
 
 Sempre que o Status de um registro de erro mudar para `Resolvido`:
 
@@ -299,7 +299,7 @@ Sempre que o Status de um registro de erro mudar para `Resolvido`:
 
 Erros com Status `Em aberto` não geram entrada aqui — a causa raiz e a forma de evitar recorrência precisam estar confirmadas primeiro.
 
-## Formato das Entradas
+### Formato das Entradas
 
 Organizar as entradas por categoria (ex.: Validação de Dados, Persistência/Banco de Dados, Programação Assíncrona, Configuração, Testes), para manter o arquivo navegável mesmo com o crescimento.
 
@@ -323,6 +323,6 @@ Exemplo:
 - **Referência:** docs/erros/1-erro_ao_salvar_registro_pessoa.md
 ```
 
-## Diferença em Relação ao Histórico de Erros
+### Diferença em Relação ao Histórico de Erros
 
 Ao contrário do histórico em `docs/erros/` (Regra 9 — nunca remover sem justificativa formal), o arquivo de lições aprendidas deve ser mantido enxuto: entradas duplicadas devem ser mescladas, entradas obsoletas (ex.: referentes a uma biblioteca ou abordagem que o projeto não usa mais) podem ser removidas, e o texto pode ser reescrito para maior clareza. O histórico completo de cada caso continua disponível no registro de erro referenciado.
